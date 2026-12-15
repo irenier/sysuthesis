@@ -90,7 +90,7 @@ To produce the documentation run the original source files ending with
 %
 %<class|visual>\NeedsTeXFormat{LaTeX2e}
 %<*!(driver|install)>
-%<!driver>  \GetIdInfo $Id: sysuthesis.dtx 1.0.0 2026-02-06 12:00:00 +0800 Renier Tan <irantan@163.com> $
+%<!driver>  \GetIdInfo $Id: sysuthesis.dtx 1.1.0 2026-12-15 12:00:00 +0800 Renier Tan <irantan@163.com> $
 %<class>  {Thesis template for Sun Yat-sen University}
 %<class>\ProvidesExplClass{sysuthesis}
 %<visual>  {Sun Yat-sen University's visual elements}
@@ -100,12 +100,10 @@ To produce the documentation run the original source files ending with
 %
 %<*driver>
 \PassOptionsToPackage{svgnames}{xcolor}
-\PassOptionsToPackage{olddefault}{fontsetup}
 \documentclass{l3doc}
 \usepackage[
     scheme=chinese,
-    fontset=fandol,
-    linespread=1.2
+    fontset=ubuntu
 ]{ctex}
 \usepackage{
     fontsetup,
@@ -174,7 +172,7 @@ To produce the documentation run the original source files ending with
 %
 % \title{\heiti 中山大学学位论文模板}
 % \author{Renier Tan}
-% \date{2026/02/06\quad v1.0.0}
+% \date{2026/12/15\quad v1.1.0}
 %
 % \changes{v0.1.0}{2025/04/30}{进行模板编写。}
 % \changes{v1.1.0}{2026/04/10}{将不能完全展开的函数声明为 protected。}
@@ -185,125 +183,85 @@ To produce the documentation run the original source files ending with
 %
 % \section{介绍}
 %
-% \subsection{模板介绍}
+% \subsection{模板简介}
 %
-% \cls{sysuthesis} 是中山大学学位论文 \LaTeX 模板，用于排版本科生、研究生学位论文。
-% 格式分别遵循《中山大学本科生毕业论文（设计）写作与印制规范》和《中山大学研究生学位论文格式要求》。
+% \cls{sysuthesis} 是中山大学学位论文 \LaTeX{} 模板，支持本科生与研究生学位论文，格式分别遵循《中山大学本科生毕业论文（设计）写作与印制规范》与《中山大学研究生学位论文格式要求》。
 %
-% \subsection{历史模板}
+% 本项目在参考校内既有模板（黄俊杰和陈冠英的 sysuthesis\cite{sysugitlab2021}、中山大学超算队的 sysu-thesis\cite{SYSUSCC2025}、\href{https://github.com/1FCENdoge}{@1FCENDOGE} 的 sysuthesis\cite{1FCENdoge2025}、\href{https://github.com/DapengFeng}{@DapengFeng} 的 sysuthesis\cite{DapengFeng2025}、\href{https://github.com/yanghw8}{@yanghw8} 的 sysuthesis-unofficial\cite{Yang2025}）以及 \cls{fduthesis}\cite{Zeng2025}、\cls{njuthesis}\cite{njulug2025} 的基础上，采用 \LaTeX3 重构，旨在提供统一、简洁、易维护的排版方案。
 %
-% 编写之初，可供参考的校内 \LaTeX{} 论文模板有：
-% \begin{itemize}
-%   \item 黄俊杰和陈冠英的 sysuthesis \cite{sysugitlab2021}
-%   \item 中山大学超算队的 sysu-thesis \cite{SYSUSCC2025}
-%   \item \href{https://github.com/1FCENdoge}{@1FCENDOGE} 的 sysuthesis \cite{1FCENdoge2025}
-%   \item \href{https://github.com/DapengFeng}{@DapengFeng} 的 sysuthesis \cite{DapengFeng2025}
-%   \item \href{https://github.com/yanghw8}{@yanghw8} 的 sysuthesis-unofficial \cite{Yang2025}
-% \end{itemize}
-% 鉴于上述模板或年久失修，或仅针对特定学位设计，本项目在参考其实现以及 \cls{fduthesis}\cite{Zeng2025}、\cls{njuthesis}\cite{njulug2025} 等优秀模板的基础上，利用 \LaTeX3 语法重构，旨在提供一个统一、简洁、易用的解决方案。
+% 若需了解 \LaTeX{} 安装与排版基础，可参阅《一份简短的关于 \LaTeX{} 安装的介绍》\cite{王2025}、\textit{lshort-zh-cn}\cite{Oetiker2024} 或《\LaTeX{} 入门》\cite{刘2013}。
 %
-% \subsection{快速上手}
+% \subsection{阅读说明}
 %
-% 若需了解 \LaTeX{} 排版基础，请阅读 \textit{lshort-zh-cn}\cite{Oetiker2024} 或《\LaTeX{} 入门》\cite{刘2013}。
+% 本模板使用 \textsc{DocStrip} 维护，源文件 \file{sysuthesis.dtx} 的前半部分为用户手册，后半部分为带注释的代码实现。
 %
-% \subsection{关于本说明手册}
-%
-% 本模板使用 \textsc{DocStrip} 进行维护，源文件 \file{sysuthesis.dtx} 包含了模板的全部信息。其前半部分为使用说明，后半部分为带有详细注释的代码实现。
-%
-% 本手册采用不同字体区分不同内容：无衬线字体表示宏包（如 \pkg{xeCJK}）和文档类（如 \cls{sysuthesis}）；等宽字体表示代码或文件（如 \cs{sysusetup} 命令、\env{abstract} 环境、\file{thesis.tex} 文件）；楷体（或西文斜体）表示命令参数（如 \meta{模板选项}、\meta{English title}）。使用时无需输入参数两侧的尖括号。
+% 本手册的排版约定如下：无衬线字体表示宏包（如 \pkg{xeCJK}）和文档类（如 \cls{sysuthesis}）；等宽字体表示命令、环境、文件或选项值（如 \cs{sysusetup}、\env{abstract}、\file{thesis.tex}）；斜体或楷体表示参数占位符（如 \meta{模板选项}、\meta{English title}），实际输入时不含尖括号；语法说明中的\textbf{粗体}表示默认值。
 %
 % \subsection{文件构成}
 %
-% 本模板的文件构成如\autoref{tab-sysuthesis-files} 所示。
+% 本模板的文件构成见\autoref{tab-sysuthesis-files}。
 %
 % \begin{table}
 %   \centering
 %   \begin{talltblr}[
 %       caption = {\cls{sysuthesis} 文件构成},
 %       label = {tab-sysuthesis-files},
-%       note{a} = {仅供开发使用，不会出现在发布版本中。}
+%       note{a} = {仅供开发使用，不包含在用户模板包中。}
 %     ] { row{1} = {font=\bfseries}, colspec = {ll} }
 %     \toprule
 %     名称                                & 说明             \\
 %     \midrule
 %     \file{LICENSE}                    & 许可证文件          \\
+%     \file{README.md}                  & 项目自述文件         \\
 %     \file{sysuthesis.cls}             & 文档类文件          \\
-%     \file{sysuthesis.dtx}\TblrNote{a} & 模板源代码          \\
-%     \file{sysuthesis.ins}\TblrNote{a} & 模板安装脚本         \\
+%     \file{sysuvisual.sty}             & 视觉形象元素宏包       \\
 %     \file{sysuthesis.pdf}             & 用户手册（即本文档）     \\
+%     \file{sysuthesis-sample.tex}      & 示例文档，可作论文写作起点  \\
 %     \file{sysuthesis-sample.bib}      & 参考文献示例数据库      \\
-%     \file{sysuthesis-sample.tex}      & 示例文档，可作撰写论文的基础 \\
 %     \file{sysu-emblem.pdf}            & 校徽矢量图          \\
 %     \file{sysu-name-cn.pdf}           & 中文校名矢量图        \\
-%     \file{README.md}                  & 项目自述文件         \\
+%     \file{sysuthesis.dtx}\TblrNote{a} & 模板源代码          \\
+%     \file{sysuthesis.ins}\TblrNote{a} & 模板安装脚本         \\
 %     \bottomrule
 %   \end{talltblr}
 % \end{table}
 %
-% \subsection{安装}
+% \subsection{获取与安装}
 %
-% \subsubsection{CTAN}
-%
-% 本模板已发布至 CTAN，通常随 \TeX{} 发行版自动安装，无需手动操作。若未安装，请使用发行版的宏包管理器安装 \cls{sysuthesis}。例如，在 \TeX{} Live 中执行（可能需要管理员权限）：
-% \begin{bashexample}
-%   tlmgr install sysuthesis
-% \end{bashexample}
-%
-% \subsubsection{GitHub 仓库}
-%
-% 若需使用最新开发版，可从本项目的 \href{https://github.com/irenier/sysuthesis}{GitHub 仓库} 克隆。克隆后，在项目根目录执行以下命令完成安装：
-% \begin{bashexample}
-%   l3build install
-% \end{bashexample}
-%
-% \subsubsection{GitHub Releases}
-%
-% 模板不定期打包正式发行版，发布于 \href{https://github.com/irenier/sysuthesis/releases/latest}{GitHub Releases}。可供下载的文件主要有：
 % \begin{description}
-%   \item[\file{sysuthesis-user-v*.zip}] 用户模板包，包含编译论文所需的所有文件。解压后可用于本地编译，或直接上传至在线平台。
-%   \item[\file{sysuthesis-ctan-v*.zip}] CTAN 发布包，普通用户无需关心。
+%   \item[在线平台（免安装）] 已上架 \href{https://www.overleaf.com/latex/templates/sysuthesis/sghrrhbdvjbd}{Overleaf} 与 \href{https://www.texpage.com/zh/template/88eb11aa-bd5c-4b6b-b654-86517c5148a1/}{TeXPage}，打开链接即可直接编写。
+%   \item[CTAN 发行版（推荐）] 本模板已发布至 CTAN，通常随 \TeX{} 发行版提供。若尚未安装，可在 \TeX{} Live 中执行：
+%     \begin{bashexample}
+%       tlmgr install sysuthesis
+%     \end{bashexample}
+%   \item[GitHub Releases] 可从 \href{https://github.com/irenier/sysuthesis/releases/latest}{Releases 页面} 下载 \file{sysuthesis-user-v*.zip}，解压后即可本地编译或上传至在线平台（\file{sysuthesis-ctan-v*.zip} 仅用于 CTAN 分发）。
+%   \item[GitHub 开发版] 克隆 \href{https://github.com/irenier/sysuthesis}{GitHub 仓库} 后，在根目录执行：
+%     \begin{bashexample}
+%       l3build install
+%     \end{bashexample}
 % \end{description}
 %
-% \subsection{编译}
+% \subsection{编译方式}
 %
-% \subsubsection{四步编译}
+% 本模板需使用 \XeLaTeX{} 或 \LuaLaTeX{} 编译（\LaTeX3 版本不早于 2024/06/01）。以主文档 \file{thesis.tex} 为例：
 %
-% 假设主文档为 \file{thesis.tex}，使用 \XeLaTeX{} 编译时，请在命令行中依次执行：
-% \begin{bashexample}
-%   xelatex thesis
-%   bibtex thesis
-%   xelatex thesis
-%   xelatex thesis
-% \end{bashexample}
-%
-% 使用 \LuaLaTeX{} 编译时，请在命令行中依次执行：
-% \begin{bashexample}
-%   lualatex thesis
-%   bibtex thesis
-%   lualatex thesis
-%   lualatex thesis
-% \end{bashexample}
-%
-% \subsubsection{\pkg{latexmk} 编译}
-%
-% 推荐使用 \pkg{latexmk} 实现自动编译，命令如下：
-% \begin{bashexample}
-%   latexmk -xelatex thesis
-% \end{bashexample}
-% 或者
-% \begin{bashexample}
-%   latexmk -lualatex thesis
-% \end{bashexample}
-%
-% \subsubsection{在线编译}
-%
-% 本模板已上传 \href{https://www.overleaf.com/latex/templates/sysuthesis/sghrrhbdvjbd}{Overleaf} 和 \href{https://www.texpage.com/zh/template/88eb11aa-bd5c-4b6b-b654-86517c5148a1/}{TeXPage} 平台，打开链接即可在线使用。
+% \begin{description}
+%   \item[使用 \pkg{latexmk}（推荐）] 自动完成多次编译与参考文献处理：
+%     \begin{bashexample}
+%       latexmk -xelatex thesis     # 或 latexmk -lualatex thesis
+%     \end{bashexample}
+%   \item[手动四步编译] 依次执行编译与参考文献命令（使用 \LuaLaTeX{} 时将 \texttt{xelatex} 换为 \texttt{lualatex}；选用 \BibLaTeX{} 后端时将 \texttt{bibtex} 换为 \texttt{biber}）：
+%     \begin{bashexample}
+%       xelatex thesis
+%       bibtex thesis
+%       xelatex thesis
+%       xelatex thesis
+%     \end{bashexample}
+% \end{description}
 %
 % \section{使用说明}
 %
-% \subsection{基本用法}
-%
-% 以下是一个使用本模板的最小示例：
+% \subsection{最小示例}
 %
 % \begin{latexexample}
 %   \documentclass{sysuthesis}
@@ -315,7 +273,7 @@ To produce the documentation run the original source files ending with
 %     中文摘要。
 %   \end{abstract}
 %   \begin{abstract*}
-%     abstract.
+%     Abstract.
 %   \end{abstract*}
 %   \tableofcontents
 %   \mainmatter
@@ -325,60 +283,48 @@ To produce the documentation run the original source files ending with
 %   \end{document}
 % \end{latexexample}
 %
-% 编译上述代码将生成一份空白的本科生论文框架。下文将介绍如何填充具体内容。
+% 编译上述代码即可生成本科生论文框架。其中 \tn{appendix} 处会自动输出已配置的参考文献列表。
 %
 % \subsection{模板选项}
 %
-% 模板选项在 \tn{documentclass} 的可选参数中指定，位于 \tn{documentclass} 后的方括号内，用于控制全局样式。下文列出了可用选项，其中加粗的为默认值。
+% 在 \tn{documentclass} 的方括号中指定模板选项，下文粗体标出默认值。
+% 其中仅 |type| 和 |anonymous| 亦可在导言区通过 \cs{sysusetup}|[option]| 修改；其余选项仅在加载文档类时生效。
 %
-% \subsubsection{学位信息}
 % \begin{function}[added=2025-04-30]{type}
 %   \begin{syntax}
 %     type = <(bachelor)|master|doctor>
 %   \end{syntax}
-% 设置学位论文类型，决定模板整体格式。可选值为学士 (\texttt{bachelor})、硕士 (\texttt{master}) 和博士 (\texttt{doctor})。此选项也可在 \cs{sysusetup}|[option]| 中设置。
+% 设置学位论文类型，决定整体版式，可选学士（|bachelor|）、硕士（|master|）与博士（|doctor|）。
 % \end{function}
-%
-% \subsubsection{页面模式}
 %
 % \begin{function}[added=2025-04-30]{oneside, twoside}
 %   \begin{syntax}
-%     <(oneside)|twoside>
+%     <oneside|(twoside)>
 %   \end{syntax}
-% 指定单面或双面模式。本选项为全局选项，继承自 \cls{book} 类。双面模式下，新章节（如 \tn{chapter}）和特殊页面将始于奇数页，必要时会自动添加空白页，适合打印。单面模式则无此行为。
+% 切换单/双面排版。默认采用双面排版，新章及特殊页面从奇数页开始，必要时自动插入空白页；单面排版请使用 \tn{documentclass}|[oneside]{sysuthesis}|。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{draft}
 %   \begin{syntax}
 %     <draft>
 %   \end{syntax}
-% 切换草稿模式，默认关闭。
+% 切换草稿模式，默认关闭（|draft=false|）；单独写 |draft| 等同于 |draft=true|。
+% 启用后：不生成封面、显示版心与页眉页脚线框、在过宽行右侧标记黑块、图片仅显示路径占位框，且不生成超链接。
 % \end{function}
-%
-% 本选项为全局选项，继承自 \cls{book} 类。启用后效果如下：
-% \begin{itemize}
-%   \item 不生成封面
-%   \item 显示版心、页眉页脚边框
-%   \item 在过宽行的右侧添加黑色方块标记
-%   \item 图片仅显示为含路径的占位框
-%   \item 不生成超链接
-% \end{itemize}
 %
 % \begin{function}[added=2025-11-25]{anonymous}
 %   \begin{syntax}
 %     <anonymous>
 %   \end{syntax}
-% 切换盲审（匿名）模式，默认关闭。开启时与师生身份相关的字段（作者姓名、导师姓名、学号）将不会被设置，
-% 并且将去除封面、扉页、学术诚信声明和致谢页。
+% 切换盲审模式，默认关闭。请在 \tn{documentclass} 中指定 |anonymous|，或在填写个人信息前单独调用 \cs{sysusetup}|[option]{anonymous}|。
+% 开启后将忽略后续设置的作者、导师与学号，省略封面、扉页、声明页与致谢页，并隐藏研究生摘要中的身份信息及 PDF 作者字段。正文或其他元数据中手写的身份信息需自行检查。
 % \end{function}
-%
-% \subsubsection{配置文件}
 %
 % \begin{function}[added=2025-04-30]{config}
 %   \begin{syntax}
 %     config = \Arg{文件}
 %   \end{syntax}
-% 指定并加载额外的用户配置文件。该文件可使用 \LaTeX3 语法。
+% 在加载基类前载入外部配置文件，文件内支持 \LaTeX3 语法。
 % \end{function}
 %
 % \subsection{设置接口}
@@ -387,22 +333,23 @@ To produce the documentation run the original source files ending with
 %   \begin{syntax}
 %     \cs{sysusetup}\oarg{键路径}\marg{设置项}
 %   \end{syntax}
-% 本模板的通用设置命令，用于各类自定义设置。
+% 模板的统一配置命令，支持以下三种等价写法（推荐使用模块路径）：
 % \end{function}
 %
-% 当可选参数 \oarg{键路径} 留空时，在必选参数 \marg{设置项} 中以“键 = 值”的形式提供一组或多组设置，并以英文逗号分隔。
-%
 % \begin{latexexample}
+%   % 1. 指定模块路径（推荐）
+%   \sysusetup[info]
+%     {
+%       title = {标题},
+%       author = {作者}
+%     }
+%
+%   % 2. 省略键路径（完整路径或嵌套写法）
 %   \sysusetup
 %     {
 %       info/title = {标题},
 %       info/author = {作者}
 %     }
-% \end{latexexample}
-%
-% 也可以写为：
-%
-% \begin{latexexample}
 %   \sysusetup
 %     {
 %       info =
@@ -411,35 +358,21 @@ To produce the documentation run the original source files ending with
 %           author = {作者}
 %         }
 %     }
-% \end{latexexample}
 %
-% 当 \oarg{键路径} 为模块名时，可在 \marg{设置项} 中设置该模块下的多个选项。
-%
-% \begin{latexexample}
-%   \sysusetup[info]
-%     {
-%       title = {标题},
-%       author = {作者}
-%     }
-% \end{latexexample}
-%
-% 当 \oarg{键路径} 为具体的选项路径时，在 \marg{设置项} 中直接提供其值。
-%
-% \begin{latexexample}
+%   % 3. 指定具体选项路径，直接传入值
 %   \sysusetup[info/title]{标题}
-%   \sysusetup[info/author]{作者}
 % \end{latexexample}
 %
-% \section{设置个人信息}
+% \section{论文信息}
 %
-% \subsection{示例}
+% \subsection{配置示例}
 %
 % \begin{latexexample}
 %   \sysusetup[info]
 %     {
 %       title        = {标题第一行\\ 标题第二行},
 %       title*       = {first line\\ second line},
-%       keywords     = {中山大学, 论文模版, 本科生, 研究生},
+%       keywords     = {中山大学, 论文模板, 本科生, 研究生},
 %       keywords*    = {SYSU, template, undergraduate, graduate},
 %       student-id   = {00000000},
 %       author       = {作者名},
@@ -451,21 +384,21 @@ To produce the documentation run the original source files ending with
 %       supervisors  = {XXX~教授, XXX~教授},
 %       supervisors* = {Prof.~XXX, Prof.~XXX},
 %       date         = {2025/05/31},  % 默认为编译当天
-%       secret-level = {公开},  % 仅研究生
-%       thesis-code  = {00000000}  % 仅研究生
+%       secret-level = {公开},        % 仅研究生
+%       thesis-code  = {00000000}     % 仅研究生
 %     }
 % \end{latexexample}
 %
-% \subsection{具体设置}
+% \subsection{选项说明}
 %
-% |info| 类选项用于设置论文的元信息（如标题、作者等）。带星号的键名为对应的英文信息。
+% |info| 模块用于设置论文元信息，带星号（|*|）的键对应英文信息。标有“盲审隐藏”的选项在开启 |anonymous| 模式后会被忽略。
 %
 % \begin{function}[added=2025-04-30]{info/title, info/title*}
 %   \begin{syntax}
 %     title  = \Arg{标题}
 %     title* = \Arg{英文标题}
 %   \end{syntax}
-% 论文题目。可使用 |\\| 换行。
+% 论文中、英文题目，可使用 |\\| 手动换行。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/author, info/author*}
@@ -473,20 +406,20 @@ To produce the documentation run the original source files ending with
 %     author  = \Arg{姓名}
 %     author* = \Arg{英文姓名}
 %   \end{syntax}
-% 作者姓名。
+% 作者中、英文姓名（盲审隐藏）。
 % \end{function}
 %
-% \begin{function}[added=2025-04-30]{info/date}
+% \begin{function}[added=2025-04-30]{info/student-id}
 %   \begin{syntax}
-%     date = \Arg{yyyy/mm/dd}
+%     student-id = \Arg{学号}
 %   \end{syntax}
-% 封面日期，格式为 |yyyy/mm/dd|。
+% 作者学号，用于本科生封面与扉页（盲审隐藏）。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/department, info/department*}
 %   \begin{syntax}
-%     department  = \Arg{学院}
-%     department* = \Arg{学院英文}
+%     department  = \Arg{院系}
+%     department* = \Arg{英文院系}
 %   \end{syntax}
 % 作者所属院系。
 % \end{function}
@@ -494,107 +427,83 @@ To produce the documentation run the original source files ending with
 % \begin{function}[added=2025-04-30]{info/major, info/major*}
 %   \begin{syntax}
 %     major  = \Arg{专业}
-%     major* = \Arg{专业英文}
+%     major* = \Arg{英文专业}
 %   \end{syntax}
-% 作者专业。
+% 作者专业名称。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/supervisors, info/supervisors*}
 %   \begin{syntax}
 %     supervisors  = \Arg{导师}
-%     supervisors* = \Arg{导师英文}
+%     supervisors* = \Arg{英文导师}
 %   \end{syntax}
-% 指导教师。多位教师请用英文逗号分隔。
+% 指导教师，多位教师以英文逗号分隔（盲审隐藏）。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/keywords, info/keywords*}
 %   \begin{syntax}
 %     keywords  = \Arg{关键词}
-%     keywords* = \Arg{关键词英文}
+%     keywords* = \Arg{英文关键词}
 %   \end{syntax}
-% 摘要关键词。多个关键词请用英文逗号分隔。
+% 中、英文摘要关键词，多项以英文逗号分隔。
 % \end{function}
 %
-% \begin{function}[added=2025-04-30]{info/student-id}
+% \begin{function}[added=2025-04-30]{info/date}
 %   \begin{syntax}
-%     student-id = \Arg{学号}
+%     date = \Arg{yyyy/mm/dd}
 %   \end{syntax}
-% 作者学号。
+% 封面与扉页日期，格式为 |yyyy/mm/dd|，默认为编译当天。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/secret-level}
 %   \begin{syntax}
 %     secret-level = \Arg{密级}
 %   \end{syntax}
-% 论文密级（仅研究生）。
+% 论文密级（仅研究生封面）。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{info/thesis-code}
 %   \begin{syntax}
 %     thesis-code = \Arg{论文编号}
 %   \end{syntax}
-% 论文编号（仅研究生）。
+% 论文编号（仅研究生封面）。
 % \end{function}
 %
-% \section{设置样式}
+% \section{样式设置}
 %
-% \subsection{中文字体}
+% 通过 \cs{sysusetup}|[style]{...}| 调整字体、主题色与封面图片。因学校规范要求英文字体为 Times New Roman（非 Windows 环境自动回退至 \TeX{} Gyre Termes），故仅提供中文字体与数学字体选项。
 %
-% 因学校规定英文字体为 Times New Roman，故仅提供中文字体和数学字体的设置选项。
+% \subsection{字体与公式}
 %
-% \begin{function}[added=2025-04-30, updated=2025-11-26]{style/cjk-font}
+% \begin{function}[added=2025-04-30, updated=2026-12-15]{style/cjk-font}
 %   \begin{syntax}
-%     cjk-font = <adobe|fandol|founder|mac|macnew|macold|ubuntu|windows|none>
+%     cjk-font = <adobe|fandol|founder|hanyi|mac|
+%                 macnew|macold|ubuntu|windows|none>
 %   \end{syntax}
-% 指定中文字体族，默认按操作系统设置。推荐使用 |windows|, |founder| 或 |ubuntu|。
-% 建议 macOS 用户使用 |macnew|。
-% \end{function}
-%
+% 指定中文字体集（对应 \pkg{ctex} 宏集的 |fontset| 选项\cite{CTeXorg2026}），默认按操作系统自动选择。推荐使用 |windows|、|founder| 或 |ubuntu|；macOS 用户建议使用 |macnew|。
 % \begin{description}
-%   \item[adobe] 调用 Adobe 公司的四款中文字体。
-%   \item[fandol] 调用 Fandol 中文字体。
-%   \item[founder] 调用方正公司的中文字体。
-%   \item[mac] 调用 macOS 系统字体，根据版本分为 |macnew| 和 |macold|。
-%   \item[macnew] 调用 El Capitan 或更新版本的多字重华文和苹方字体。
-%   \item[macold] 调用 Yosemite 或更早版本的华文字体。
-%   \item[ubuntu] 调用 Ubuntu 系统下的思源宋体、思源黑体和文鼎楷体。
-%   \item[windows] 调用 Windows 系统下的中易字体和微软雅黑字体。
-%   \item[none] 不配置中文字体，需要用户自己配置，并且需要提供 \cs{songti} 和 \cs{heiti} 命令。
+%   \item[adobe] Adobe 四款中文字体。
+%   \item[fandol] Fandol 开源中文字体。
+%   \item[founder] 方正中文字体。
+%   \item[hanyi] 汉仪中文字体。
+%   \item[mac / macnew / macold] macOS 系统字体（|macnew| 适用于 El Capitan 及更新版本；|macold| 适用于更早版本）。
+%   \item[ubuntu] 思源宋体、思源黑体与文鼎楷体。
+%   \item[windows] 中易字体与微软雅黑。
+%   \item[none] 不自动配置，由用户自行设置并提供 \cs{songti} 与 \cs{heiti} 命令。
 % \end{description}
-%
-% \subsection{数学字体}
+% 此外，若安装了第三方 \pkg{ctex} 字库配置（如 \pkg{lxgw-fonts} 提供的 |lxgw|），也可直接填写其名称。
+% \end{function}
 %
 % \begin{function}[added=2025-04-30, updated=2026-01-08]{style/math-font}
 %   \begin{syntax}
-%     math-font = <asana|bonum|cambria|concrete|dejavu|erewhon|euler|garamond|
-%                  gfsneohellenic|ibmplex|kp|libertinus|lm|newcm|oldstandard|
-%                  pagella|schola|stix|stix2|termes|xcharter|(xits)|none>
+%     math-font = <asana|bonum|cambria|concrete|dejavu|erewhon|
+%                  euler|garamond|gfsneohellenic|ibmplex|kp|
+%                  libertinus|lm|newcm|oldstandard|pagella|
+%                  schola|stix|stix2|termes|xcharter|(xits)|none>
 %   \end{syntax}
-% 指定数学字体，默认为 |xits|。推荐使用 |xits|, |newcm|, |stix2|。
+% 指定数学字体，默认为 |xits|，推荐使用 |xits|、|newcm| 或 |stix2|；设为 |none| 时不自动加载数学字体。
+% 本模板已内置 \pkg{unicode-math}，请勿额外加载 \pkg{amssymb}、\pkg{bm} 等与其冲突的传统数学宏包。
 % \end{function}
-%
-% \subsection{元素颜色}
-%
-% \begin{function}[added=2025-07-06]{sytle/color}
-%   \begin{syntax}
-%     color = \Arg{颜色名称}
-%   \end{syntax}
-% 指定全局的元素颜色，默认为 |sysugreen|。本模板预定义了 |sysugreen| 和 |sysured| 两种颜色，
-% 并且可以使用 \pkg{xcolor} 宏包中 |svgnames| 定义的颜色。
-% \end{function}
-%
-% \subsection{封面图片}
-%
-% \begin{function}[added=2025-04-30]{style/logo-path}
-%   \begin{syntax}
-%     logo-path = \Arg{图片路径}
-%   \end{syntax}
-% 设置封面图片路径。本科生默认为 \file{sysu-emblem.pdf}，研究生默认为 \file{sysu-name-cn.pdf}。
-% 图片文件应置于主文档同级目录，或 \file{figures}, \file{images}, \file{logos}, \file{pictures} 子目录中。
-% 如果未找到指定图片，将添加视觉元素宏包 \pkg{sysuvisual}，使用 \pkg{tikz} 绘图，可能延长编译时间。
-% \end{function}
-%
-% \subsection{\pkg{unicode-math} 选项设置}
 %
 % \begin{function}[added=2025-04-30]{unicode-math}
 %   \begin{syntax}
@@ -604,48 +513,56 @@ To produce the documentation run the original source files ending with
 %     nabla      = <(upright)|italic>
 %     partial    = <upright|(italic)>
 %   \end{syntax}
-% 配置 \pkg{unicode-math} 宏包选项，具体含义请参考其官方手册\cite{Robertson2023}。
+% 通过 \cs{sysusetup}|[unicode-math]{...}| 透传 \pkg{unicode-math} 宏包选项，详见其官方手册\cite{Robertson2023}。
+% \end{function}
+%
+% \subsection{颜色与封面图片}
+%
+% \begin{function}[added=2025-07-06]{style/color}
+%   \begin{syntax}
+%     color = \Arg{颜色名称}
+%   \end{syntax}
+% 指定全局主题色，默认为 |sysugreen|。支持模板预定义的 |sysugreen|、|sysured| 以及 \pkg{xcolor} 提供的任意颜色名称（如需 |svgnames| 等扩展色彩集，请在 \tn{documentclass} 前调用 \tn{PassOptionsToPackage}|{svgnames}{xcolor}| 启用）。
+% \end{function}
+%
+% \begin{function}[added=2025-04-30]{style/logo-path}
+%   \begin{syntax}
+%     logo-path = \Arg{图片路径}
+%   \end{syntax}
+% 设置封面图片路径，本科生默认为 \file{sysu-emblem.pdf}，研究生默认为 \file{sysu-name-cn.pdf}。
+% 图片可置于主文档同级目录，或 \file{figures}、\file{images}、\file{logos}、\file{pictures} 子目录中。
+% 若未找到图片文件，模板将自动加载 \pkg{sysuvisual} 并以 \pkg{tikz} 实时绘制，可能略微增加编译时间。
 % \end{function}
 %
 % \section{特殊页面}
 %
-% \subsection{封面与扉页}
-%
 % \begin{function}[added=2025-04-30, updated=2025-09-30]{\maketitle}
 %   \begin{syntax}
-%     \tn{maketitle}\oarg{页面}
+%     \tn{maketitle}\oarg{页面列表}
 %   \end{syntax}
-% 生成封面、扉页和声明页。默认生成全部页面，也可在可选参数中指定生成特定页面，
-% 可选值为 |cover|、|titlepage|、|declaration|。
-% 例如可使用命令 \tn{maketitle}|[cover, declaration]|。
+% 生成封面、扉页和声明页。默认生成全部页面，也可按需在可选参数中指定 |cover|、|titlepage|、|declaration|（以英文逗号分隔），如 \tn{maketitle}|[cover, declaration]|。
 % \end{function}
 %
-% \subsection{摘要页}
-%
 % \DescribeEnv{abstract}
-% \DescribeEnv{abstract*}
-% 用于排版中、英文摘要。星号版环境 \env{abstract*} 用于排版英文摘要。
+% 用于排版中文摘要，自动生成摘要标题（研究生同时输出论文信息栏）并在末尾附上 |info/keywords| 中的关键词。
 %
+% \DescribeEnv{abstract*}
+% 用于排版英文摘要，并在末尾附上 |info/keywords*| 中的英文关键词。
 % \begin{latexexample}
 %   \begin{abstract}
-%       中文摘要。
+%     中文摘要。
 %   \end{abstract}
 %   \begin{abstract*}
-%       Abstract.
+%     Abstract.
 %   \end{abstract*}
 % \end{latexexample}
 %
-% \subsection{目录页}
-%
 % \begin{function}[added=2025-04-30]{\tableofcontents, \listoffigures, \listoftables}
-% 分别生成正文目录、插图目录和表格目录。
+% 分别生成正文目录、插图目录和表格目录，并自动添加 PDF 书签。若加载了 \pkg{algorithm2e}，\cs{listofalgorithms} 也会采用一致的章级标题样式。
 % \end{function}
 %
-% \subsection{致谢页}
-%
 % \DescribeEnv{acknowledgements}
-% 用于排版致谢内容。
-%
+% 用于排版致谢页（开启盲审模式 |anonymous| 时自动省略）。
 % \begin{latexexample}
 %   \begin{acknowledgements}
 %     致谢内容。
@@ -654,97 +571,88 @@ To produce the documentation run the original source files ending with
 %
 % \section{参考文献}
 %
-% 参考文献排版可选用基于 \BibTeX{} 的 \pkg{gbt7714} 宏包\cite{Lee2025}，或基于 \BibLaTeX{} 的 \pkg{biblatex-gb7714-2015} 宏包\cite{胡2025}。
+% 模板支持基于 \BibTeX{} 的 \pkg{gbt7714}\cite{Lee2025} 与基于 \BibLaTeX{} 的 \pkg{biblatex-gb7714-2015}\cite{胡2025} 两种方案。
+% 通过 \cs{sysusetup}|[bib]{...}| 配置文献库后，模板会在 \tn{appendix} 处自动输出参考文献列表并加入目录。
 %
 % \begin{function}[added=2025-04-30]{bib/backend}
 %   \begin{syntax}
-%     backend = <bibtex|biblatex>
+%     backend = <(bibtex)|biblatex>
 %   \end{syntax}
-% 选择参考文献处理后端。
+% 选择参考文献处理后端，默认为 |bibtex|。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{bib/style}
 %   \begin{syntax}
-%     style = <gbt7714-numeric|gbt7714-authoryear|...>  使用 BibTeX
-%     style = <gb7714|gb7714ay|...>                     使用 BibLaTeX
+%     style = <gbt7714-numeric|gbt7714-authoryear|...>  （BibTeX）
+%     style = <gb7714|gb7714ay|...>                     （BibLaTeX）
 %   \end{syntax}
-% 指定参考文献的著录格式。样式名称中不含年份的版本（如 \texttt{gbt7714-numeric} 或
-% \texttt{gb7714}）默认对应现行最新的 GB/T 7714 标准；用户也可显式指定带有特定年份的版本。
+% 指定参考文献著录样式。不含年份的名称（如 |gbt7714-numeric|、|gb7714|）默认对应现行最新 GB/T 7714 标准，亦可显式指定年份（如 |gbt7714-2025-numeric|、|gb7714-2015|、|gb7714-2025| 等）。
 %
-% 若使用 \BibTeX{}（对应 \pkg{gbt7714} 宏包），可用的样式包括 \texttt{gbt7714-numeric}、
-% \texttt{gbt7714-authoryear}，以及相应的带年份后缀的版本（如 \texttt{gbt7714-2025-numeric} 等）。
-%
-% \textbf{注意：}\pkg{gbt7714} 宏包自 v2.2.0 起，将样式名称后缀 \texttt{-numerical}
-% 和 \texttt{-author-year} 分别统一为 \texttt{-numeric} 和 \texttt{-authoryear}，
-% 以便与 \BibLaTeX{} 的命名习惯保持一致。旧版样式名称仍可使用，但编译时会触发过时警告。
-%
-% 若使用 \BibLaTeX{}（对应 \pkg{biblatex-gb7714-2015} 宏包），除了原有的 \texttt{gb7714-2015}、
-% \texttt{gb7714-2015ay} 之外，自 v1.1u 起还新增了 \texttt{gb7714-2025} 和 \texttt{gb7714-2025ay} 样式。
+% \textbf{注意：}\pkg{gbt7714} 自 v2.2.0 起将旧后缀（|-numerical|、|-author-year|）改为 |-numeric|、|-authoryear|（旧名仍可用，但会触发过时警告）；\pkg{biblatex-gb7714-2015} 自 v1.1u 起新增 |gb7714-2025| 与 |gb7714-2025ay|。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{bib/option}
 %   \begin{syntax}
 %     option = \Arg{键值对}
 %   \end{syntax}
-% 设置 \pkg{biblatex} 宏包的额外选项。更多选项请参阅 \pkg{biblatex-gb7714-2015}\cite{胡2025} 及 \pkg{biblatex}\cite{Kime2024} 的宏包手册。例如 |option = {url = false, doi = false}|。
+% 仅在使用 |biblatex| 后端时生效，用于向 \pkg{biblatex} 传递额外选项（如 |url = false|、|doi = false|），详见 \pkg{biblatex-gb7714-2015}\cite{胡2025} 与 \pkg{biblatex}\cite{Kime2024} 手册。
 % \end{function}
 %
 % \begin{function}[added=2025-04-30]{bib/resource}
 %   \begin{syntax}
 %     resource = \Arg{文件名}
 %   \end{syntax}
-% 指定参考文献数据库文件。使用 \BibTeX{} 后端时无需写后缀名，例如 |resource = {ref1, ref2}|；
-% 使用 \BibLaTeX{} 后端时需要写后缀名，例如 |resource = {ref1.bib, ref2.bib}|。
+% 指定文献库文件，多项用英文逗号分隔。|bibtex| 后端省略扩展名（如 |{ref1, ref2}|）；|biblatex| 后端保留扩展名（如 |{ref1.bib, ref2.bib}|）。
 % \end{function}
 %
-% \subsection{示例}
+% \subsection{配置示例}
 %
-% 使用 \BibTeX{} 的示例如下：
 % \begin{latexexample}
-%   \sysusetup[bib]
-%     {
-%       backend  = bibtex,
-%       style    = gbt7714-numeric,
-%       resource = reference
-%     }
+%   % 使用 BibTeX 后端
+%   \sysusetup[bib]{
+%     backend  = bibtex,
+%     style    = gbt7714-numeric,
+%     resource = reference
+%   }
+%
+%   % 或使用 BibLaTeX 后端
+%   \sysusetup[bib]{
+%     backend  = biblatex,
+%     style    = gb7714,
+%     resource = reference.bib
+%   }
 % \end{latexexample}
 %
-% 使用 \BibLaTeX{} 的示例如下：
-% \begin{latexexample}
-%   \sysusetup[bib]
-%     {
-%       backend  = biblatex,
-%       style    = gb7714,
-%       resource = reference.bib
-%     }
-% \end{latexexample}
+% \section{定理与算法环境}
 %
-% \section{定理环境}
+% 模板兼容 \pkg{thmtools} 与 \pkg{keytheorems} 宏包，在导言区引入其一（不可同时加载）即可自动启用以下按章编号的中文定理环境：
+% \begin{itemize}
+%   \item 共享计数器：\env{theorem}（定理）、\env{lemma}（引理）、\env{proposition}（命题）、\env{corollary}（推论）、\env{assumption}（假设）；
+%   \item 独立编号：\env{definition}（定义）、\env{example}（例）、\env{remark}（注）；
+%   \item 证明环境：\env{proof}（由 \pkg{amsthm} 提供）。
+% \end{itemize}
 %
-% 本模板兼容 \pkg{thmtools} 和 \pkg{keytheorems} 宏包，用户可在导言区自行引入其一以使用定理类环境。
-%
-% 模板预定义了 \env{theorem}, \env{definition}, \env{example}, \env{remark}, \env{lemma}, \env{proposition}, \env{corollary}, \env{assumption}, \env{proof} 常用定理类环境。
-% 其中，定理、引理、命题、推论、假设共享一套计数器；定义、示例、注记各自独立编号。
+% 此外，加载 \pkg{algorithm2e} 时，模板会自动将算法标题与 \cs{listofalgorithms} 本地化为中文。
 %
 % \section{视觉形象元素}
 %
-% 使用 \pkg{tikz} 绘制中山大学视觉形象元素。
+% 配套宏包 \pkg{sysuvisual} 基于 \pkg{tikz} 绘制中山大学校徽与中英文校名。若需在正文中直接调用，请在导言区加载 \tn{usepackage}|{sysuvisual}|。
 %
 % \begin{function}[added=2025-04-30]{\sysudraw}
 %   \begin{syntax}
-%     \cs{sysudraw}\marg{元素}\oarg{布局}\oarg{尺寸}\oarg{颜色}\oarg{其他参数}
+%     \cs{sysudraw}\marg{元素}\oarg{布局}\oarg{尺寸}\oarg{颜色}\oarg{TikZ 选项}
 %   \end{syntax}
-% 绘制视觉形象元素。
+% 绘制中山大学视觉形象元素。
 % \begin{arguments}
-%   \item 元素: badge, name-cn, name-en, name, badge-name
-%   \item 布局: \textbf{landscape}, portrait, landscape-lr, landscape-rl
-%   \item 尺寸: \textbf{3cm}, 12pt, \dots
-%   \item 颜色: \textbf{sysugreen}, sysured, anngreen, annred, anngold
-%   \item 其他参数 (可选)
+%   \item 元素：|badge|、|name-cn|、|name-en|、|name|、|badge-name|
+%   \item 布局：\textbf{|landscape|}、|portrait|；|badge-name| 另支持左右横排布局 |landscape-lr| 与 |landscape-rl|
+%   \item 尺寸：\textbf{|3cm|}、|12pt| 等长度值
+%   \item 颜色：\textbf{|sysugreen|}、|sysured|、|anngreen|、|annred|、|anngold| 或任意 \pkg{xcolor} 颜色
+%   \item 传给 \pkg{tikz} 路径的附加选项（可选）
 % \end{arguments}
 % \end{function}
 %
-% \subsection{示例}
+% \subsection{使用示例}
 %
 % \begin{latexexample}
 %   \sysudraw{badge}
@@ -780,11 +688,11 @@ To produce the documentation run the original source files ending with
 % \newblock 2025\allowbreak[2025-05-26].
 % \newblock \url{https://github.com/1FCENdoge/sysuthesis}.
 %
-% \bibitem[CTeX-org(2022)]{CTeXorg2022}
+% \bibitem[CTeX-org(2026)]{CTeXorg2026}
 % CTEX-ORG.
 % \newblock CTEX 宏集手册\allowbreak[M/OL].
-% \newblock 2022.
-% \newblock \url{http://mirrors.ctan.org/language/chinese/ctex/ctex.pdf}.
+% \newblock 2026.
+% \newblock \url{https://mirrors.ctan.org/language/chinese/ctex/ctex.pdf}.
 %
 % \bibitem[{DapengFeng}(2025)]{DapengFeng2025}
 % {DapengFeng}.
@@ -796,13 +704,13 @@ To produce the documentation run the original source files ending with
 % KIME P, WEMHEUER M, LEHMAN P.
 % \newblock The biblatex package\allowbreak[M/OL].
 % \newblock 2024.
-% \newblock \url{http://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf}.
+% \newblock \url{https://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf}.
 %
 % \bibitem[Lee(2025)]{Lee2025}
 % LEE Z.
 % \newblock Gb/t 7714 {\BibTeX} style\allowbreak[M/OL].
 % \newblock 2025.
-% \newblock \url{http://mirrors.ctan.org/biblio/bibtex/contrib/gbt7714/gbt7714.pdf}.
+% \newblock \url{https://mirrors.ctan.org/biblio/bibtex/contrib/gbt7714/gbt7714.pdf}.
 %
 % \bibitem[nju lug(2025)]{njulug2025}
 % NJU LUG.
@@ -815,13 +723,13 @@ To produce the documentation run the original source files ending with
 % \newblock 一份（不太）简短的 \LaTeX{}2ε 介绍\allowbreak[M/OL].
 % \newblock 开发小组CTEX, 译.
 % \newblock 2024.
-% \newblock \url{http://mirrors.ctan.org/info/lshort/chinese/lshort-zh-cn.pdf}.
+% \newblock \url{https://mirrors.ctan.org/info/lshort/chinese/lshort-zh-cn.pdf}.
 %
 % \bibitem[Robertson et~al.(2023)Robertson, Stephani, Wright, and Hosny]{Robertson2023}
 % ROBERTSON W, STEPHANI P, WRIGHT J, et~al.
 % \newblock Experimental unicode mathematical typesetting\allowbreak[M/OL].
 % \newblock 2023.
-% \newblock \url{http://mirrors.ctan.org/macros/unicodetex/latex/unicode-math/unicode-math.pdf}.
+% \newblock \url{https://mirrors.ctan.org/macros/unicodetex/latex/unicode-math/unicode-math.pdf}.
 %
 % \bibitem[sysu gitlab(2021)]{sysugitlab2021}
 % SYSU GITLAB.
@@ -851,7 +759,7 @@ To produce the documentation run the original source files ending with
 % 胡振震.
 % \newblock 符合 GB/T 7714-2015 标准的 biblatex 参考文献样式\allowbreak[M/OL].
 % \newblock 2025.
-% \newblock \url{http://mirrors.ctan.org/macros/latex/contrib/biblatex-contrib/biblatex-gb7714-2015/biblatex-gb7714-2015.pdf}.
+% \newblock \url{https://mirrors.ctan.org/macros/latex/contrib/biblatex-contrib/biblatex-gb7714-2015/biblatex-gb7714-2015.pdf}.
 %
 % \bibitem[刘海洋(2013)]{刘2013}
 % 刘海洋.
@@ -862,7 +770,7 @@ To produce the documentation run the original source files ending with
 % 王然.
 % \newblock 一份简短的关于 \LaTeX{} 安装的介绍\allowbreak[M/OL].
 % \newblock 2025.
-% \newblock \url{http://mirrors.ctan.org/info/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf}.
+% \newblock \url{https://mirrors.ctan.org/info/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf}.
 %
 % \end{thebibliography}
 %
@@ -956,9 +864,11 @@ To produce the documentation run the original source files ending with
 % \end{variable}
 %
 % \begin{variable}{\g_@@_pass_to_ctexbook_seq}
-% 存储由 \cls{sysuthesis} 传入 \cls{ctexbook} 文档类的选项列表。
+% 存储传给 \cls{ctexbook} 的选项，供文档类选项和配置文件在加载基类前补充。
 %    \begin{macrocode}
 \seq_new:N \g_@@_pass_to_ctexbook_seq
+\seq_gset_from_clist:Nn \g_@@_pass_to_ctexbook_seq
+  { scheme = chinese, fontset = none, zihao = -4, linespread = 1.5 }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -971,7 +881,7 @@ To produce the documentation run the original source files ending with
 % \end{variable}
 %
 % \begin{variable}{\g_@@_opt_draft_bool}
-% 判断开启草稿模式（默认关闭）。
+% 记录草稿模式（默认关闭）。
 %    \begin{macrocode}
 \bool_new:N \g_@@_opt_draft_bool
 %    \end{macrocode}
@@ -994,13 +904,13 @@ To produce the documentation run the original source files ending with
 % \subsubsection{内部函数}
 %
 % \begin{macro}{\@@_quad:}
-% 等价于 \LaTeXe{} 中的 \tn{quad} 和 \tn{qquad}。
+% 等价于 \LaTeXe{} 中的 \tn{quad}。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_quad: { \skip_horizontal:n { 1 em } }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_hss:, \@@_hfill}
+% \begin{macro}{\@@_hss:, \@@_hfill:}
 % 等价于 \LaTeXe{} 中的 \tn{hss} 和 \tn{hfill}。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_hss:
@@ -1175,13 +1085,6 @@ To produce the documentation run the original source files ending with
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_keys_set:nn}
-% 设置键值对。
-%    \begin{macrocode}
-\cs_new_eq:NN \@@_keys_set:nn \keys_set:nn
-%    \end{macrocode}
-% \end{macro}
-%
 % \subsubsection{字符串常量}
 %
 % 设置字符串常量。
@@ -1280,48 +1183,36 @@ To produce the documentation run the original source files ending with
 %    \begin{macrocode}
     oneside .value_forbidden:n = true,
     twoside .value_forbidden:n = true,
-    oneside .code:n =
-      {
-        \seq_gpush:Nn \g_@@_pass_to_ctexbook_seq { oneside }
-        \bool_gset_false:N \g_@@_opt_twoside_bool
-      },
-    twoside .code:n =
-      {
-        \seq_gpush:Nn \g_@@_pass_to_ctexbook_seq { twoside }
-        \bool_gset_true:N \g_@@_opt_twoside_bool
-      },
+    oneside .code:n = \bool_gset_false:N \g_@@_opt_twoside_bool,
+    twoside .code:n = \bool_gset_true:N \g_@@_opt_twoside_bool,
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{draft}
 % 判断开启草稿模式（默认关闭）。
 %    \begin{macrocode}
-    draft .choice:,
-    draft / true .code:n =
-      {
-        \bool_gset_true:N \g_@@_opt_draft_bool
-        \seq_gpush:Nn \g_@@_pass_to_ctexbook_seq { draft }
-      },
-    draft / false .code:n =
-      { \bool_gset_false:N \g_@@_opt_draft_bool },
-    draft .default:n = true,
+    draft .bool_gset:N = \g_@@_opt_draft_bool,
     draft .initial:n = false,
+    draft .default:n = true,
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{anonymous}
 % \changes{v0.7.0}{2025/11/25}{新增盲审模式选项。}
-% 判断开启盲审模式（默认关闭）。
+% 切换盲审模式时，同步切换后续设置使用的键值处理函数。
 %    \begin{macrocode}
     anonymous .choice:,
     anonymous / true .code:n =
       {
         \bool_gset_true:N \g_@@_opt_anon_bool
-        \cs_set:Npn \@@_keys_set:nn ##1##2
+        \cs_gset_protected:Npn \@@_keys_set:nn ##1##2
           { \keys_set_exclude_groups:nnn { ##1 } { anonymous } { ##2 } }
       },
     anonymous / false .code:n =
-        { \bool_gset_false:N \g_@@_opt_anon_bool },
+      {
+        \bool_gset_false:N \g_@@_opt_anon_bool
+        \cs_gset_eq:NN \@@_keys_set:nn \keys_set:nn
+      },
     anonymous .default:n = true,
     anonymous .initial:n = false,
 %    \end{macrocode}
@@ -1347,6 +1238,16 @@ To produce the documentation run the original source files ending with
 % 将文档类选项传给 |sysu/option|。
 %    \begin{macrocode}
 \ProcessKeyOptions [ sysu / option ]
+%    \end{macrocode}
+%
+% 忽略加载文档类后对页面模式的修改。
+%    \begin{macrocode}
+\keys_define:nn { sysu / option }
+  {
+    oneside .code:n = { },
+    twoside .code:n = { },
+    draft .code:n = { }
+  }
 %    \end{macrocode}
 %
 % 载入参数配置文件。
@@ -1381,7 +1282,7 @@ To produce the documentation run the original source files ending with
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{sytle/color}
+% \begin{variable}{style/color}
 % \changes{v0.4.0}{2025/07/06}{添加全局颜色选项。}
 % 设置全局颜色。
 %    \begin{macrocode}
@@ -1403,16 +1304,14 @@ To produce the documentation run the original source files ending with
 %
 % \subsection{载入宏包、文档类}
 %
-% 将 \cs{g_@@_pass_to_ctexbook_seq} 中的选项传入 \cls{ctexbook} 文档类。
+% 选项和配置文件处理完毕后，每组互斥选项只将最终值加入序列。
 %    \begin{macrocode}
+\seq_gput_right:Ne \g_@@_pass_to_ctexbook_seq
+  { \bool_if:NTF \g_@@_opt_twoside_bool { twoside } { oneside } }
+\seq_gput_right:Ne \g_@@_pass_to_ctexbook_seq
+  { \bool_if:NTF \g_@@_opt_draft_bool { draft } { final } }
 \exp_args:Ne \PassOptionsToClass
-  {
-    scheme = chinese,
-    fontset = none,
-    zihao = -4,
-    linespread = 1.5,
-    \seq_use:Nn \g_@@_pass_to_ctexbook_seq { , }
-  }
+  { \seq_use:Nn \g_@@_pass_to_ctexbook_seq { , } }
   { ctexbook }
 %    \end{macrocode}
 %
@@ -1421,8 +1320,11 @@ To produce the documentation run the original source files ending with
 \LoadClass { ctexbook }
 %    \end{macrocode}
 %
-% 传入各宏包选项。
+% 将布尔选项 |draft| 转换为 \pkg{graphics} 识别的选项名。
 %    \begin{macrocode}
+\exp_args:Ne \PassOptionsToPackage
+  { \bool_if:NTF \g_@@_opt_draft_bool { draft } { final } }
+  { graphics }
 \clist_map_inline:nn
   {
     { no-math } { fontspec },
@@ -1528,7 +1430,7 @@ To produce the documentation run the original source files ending with
 %
 % \changes{v0.4.0}{2025/07/11}{仅在指定 windows 字库时使用伪粗选项。}
 %
-% 仅在指定 |windows| 字库时使用伪粗选项。
+% \XeTeX{} 引擎下开启伪粗选项。
 %    \begin{macrocode}
 \hook_gput_code:nnn { begindocument / before } { . }
   {
@@ -1541,7 +1443,7 @@ To produce the documentation run the original source files ending with
 %    \end{macrocode}
 %
 % 处理英文字体选项。
-% 本科生应为字体使用 Times New Roman。
+% 英文字体默认使用 Times New Roman（非 Windows 环境回退至 \TeX{} Gyre Termes）。
 % \begin{variable}{\c_@@_name_gyrefeature_tl}
 % 用于 \pkg{fontspec} 的 \TeX Gyre 字体特性列表。
 %    \begin{macrocode}
@@ -2056,13 +1958,10 @@ To produce the documentation run the original source files ending with
 %    \end{macrocode}
 % \end{macro}
 %
-% 将指定信息项归入 |anonymous| 组，以在盲审模式下选择性屏蔽。
+% 将需要在盲审时隐藏的字段归入 |anonymous| 组。
 %    \begin{macrocode}
 \clist_map_inline:nn
-  {
-    author, supervisors, student-id,
-    author*, supervisors*
-  }
+  { author, author*, supervisors, supervisors*, student-id }
   { \keys_define:nn { sysu / info } { #1 .groups:n = { anonymous } } }
 %    \end{macrocode}
 %
@@ -2603,13 +2502,13 @@ To produce the documentation run the original source files ending with
   {
     content =
       {
-        本人郑重声明：所呈交的毕业论文，
+        本人郑重声明：所呈交的学位论文，
         是本人在导师的指导下，
         独立进行研究工作所取得的成果。
         除文中已经注明引用的内容外，
         本论文不包含任何其他
         个人或集体已经发表或撰写过的作品成果。
-        对本论文的研究做出重要贡献的个人和集体，
+        对本文的研究作出重要贡献的个人和集体，
         均已在文中以明确方式标明。
         本人完全意识到本声明的法律结果由本人承担。
       },
@@ -2638,7 +2537,7 @@ To produce the documentation run the original source files ending with
   }
 %    \end{macrocode}
 %
-% 研究生声明页授权申明标题。
+% 研究生声明页授权声明标题。
 %    \begin{macrocode}
 \@@_define_element:nn { b / declaration / auth-title }
   {
@@ -3094,7 +2993,7 @@ To produce the documentation run the original source files ending with
         listtablename  = \c_@@_name_lot_tl,
 %    \end{macrocode}
 %
-% 设置目录层级。本科生层级为 2，研究生层级为 1.
+% 设置目录层级。本科生层级为 2，研究生层级为 1。
 %    \begin{macrocode}
         tocdepth =
           { \int_eval:n { 2 - \int_sign:n { \g_@@_info_type_int - 1 } } }
@@ -3347,7 +3246,7 @@ To produce the documentation run the original source files ending with
 % \end{variable}
 %
 % \begin{variable}{\g_@@_bbx_style_tl}
-% 存储 \pkg{gb7714} 使用的参考文献样式。
+% 存储 \pkg{gbt7714} 使用的参考文献样式。
 %    \begin{macrocode}
 \tl_new:N \g_@@_bbx_style_tl
 %    \end{macrocode}
@@ -3360,10 +3259,10 @@ To produce the documentation run the original source files ending with
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\g_@@_bib_resource_tl}
+% \begin{variable}{\g_@@_bib_resource_clist}
 % 存储参考文献数据源列表。
 %    \begin{macrocode}
-\tl_new:N \g_@@_bib_resource_tl
+\clist_new:N \g_@@_bib_resource_clist
 %    \end{macrocode}
 % \end{variable}
 %
@@ -3408,7 +3307,7 @@ To produce the documentation run the original source files ending with
 % \begin{macro}{bib/resource}
 % 参考文献文件。
 %    \begin{macrocode}
-    resource .tl_gset:N = \g_@@_bib_resource_tl,
+    resource .clist_gset:N = \g_@@_bib_resource_clist,
     resource .value_required:n = true
   }
 %    \end{macrocode}
@@ -3421,6 +3320,8 @@ To produce the documentation run the original source files ending with
   {
     \RequirePackage [ sort&compress ] { gbt7714 }
     \exp_args:Ne \bibliographystyle { \g_@@_bbx_style_tl }
+    \hook_gput_code:nnn { cmd / bibsection / after } { . }
+      { \addcontentsline { toc } { chapter } { \bibname } }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3433,7 +3334,8 @@ To produce the documentation run the original source files ending with
     \exp_args:Ne \PassOptionsToPackage
       { \clist_use:N \g_@@_blx_option_clist } { biblatex }
     \RequirePackage { biblatex }
-    \exp_args:Ne \addbibresource { \g_@@_bib_resource_tl }
+    \clist_map_inline:Nn \g_@@_bib_resource_clist
+      { \addbibresource { ##1 } }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3443,7 +3345,7 @@ To produce the documentation run the original source files ending with
 %    \begin{macrocode}
 \hook_gput_code:nnn { env / document / before } { . }
   {
-    \tl_if_empty:NF \g_@@_bib_resource_tl
+    \clist_if_empty:NF \g_@@_bib_resource_clist
       {
         \bool_if:NTF \g_@@_bib_backend_bool
           { \@@_load_bibtex: } { \@@_load_biblatex: }
@@ -3454,16 +3356,15 @@ To produce the documentation run the original source files ending with
 %
 % \changes{v0.3.0}{2025/06/20}{添加参考文献到目录。}
 %
-% 打印参考文献列表。
+% 打印参考文献列表。两个后端都在生成标题时写入目录，以记录文献首页。
 %    \begin{macrocode}
 \hook_gput_code:nnn { cmd / appendix / after } { . }
   {
-    \tl_if_empty:NF \g_@@_bib_resource_tl
+    \clist_if_empty:NF \g_@@_bib_resource_clist
       {
         \bool_if:NTF \g_@@_bib_backend_bool
-          { \exp_args:Ne \bibliography { \g_@@_bib_resource_tl } }
-          { \printbibliography }
-        \addcontentsline { toc } { chapter } { \bibname }
+          { \exp_args:NV \bibliography \g_@@_bib_resource_clist }
+          { \printbibliography [ heading = bibintoc ] }
       }
   }
 %    \end{macrocode}
@@ -3507,10 +3408,12 @@ To produce the documentation run the original source files ending with
         linktoc = all,
 %    \end{macrocode}
 %
+% \changes{v1.1.0}{2026/12/15}{匿名模式下 PDF 元信息不写入作者信息。}
 % 填写 PDF 元信息。
 %    \begin{macrocode}
         pdftitle = \l_@@_tmpa_tl,
-        pdfauthor = \g_@@_info_author_tl,
+        pdfauthor =
+          { \bool_if:NF \g_@@_opt_anon_bool { \g_@@_info_author_tl } },
         pdfkeywords = \g_@@_info_keywords_tl
       }
 %    \end{macrocode}
