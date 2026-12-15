@@ -7,7 +7,6 @@ on:
 
 jobs:
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,13 +19,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install dependencies
+      - name: Install packaging tools and CTeX Ubuntu fonts
         run: |
           apt-get update
-          apt-get install -y zip
+          apt-get install -y --no-install-recommends \
+            zip fontconfig fonts-noto-cjk fonts-arphic-gkai00mp
+          fc-cache -fs
 
       - name: Set Version
-        run: echo "VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
+        run: echo "VERSION=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
 
       - name: Install latest sysuthesis
         run: l3build install
@@ -47,16 +48,23 @@ jobs:
       - name: Zip CTAN package
         run: |
           l3build ctan
-          mv sysuthesis-ctan.zip sysuthesis-ctan-$VERSION.zip
+          mv sysuthesis-ctan.zip "sysuthesis-ctan-$VERSION.zip"
 
       - name: Zip USER package
         run: |
-          mv build/unpacked/sysu* .
-          mv test/* .
-          zip -r sysuthesis-user-$VERSION.zip sysuthesis-sample* *.cls *.sty *.pdf LICENSE README.md
+          zip -j "sysuthesis-user-$VERSION.zip" \
+            build/unpacked/sysuthesis.cls \
+            build/unpacked/sysuvisual.sty \
+            build/doc/sysuthesis.pdf \
+            test/sysuthesis-sample.tex \
+            test/sysuthesis-sample.bib \
+            test/sysu-emblem.pdf \
+            test/sysu-name-cn.pdf \
+            LICENSE \
+            README.md
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             sysuthesis-*.zip
